@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Admin - Bookings</title>
+</head>
+<link rel="stylesheet" href="admin.css">
+
+<body>
+
+    <h2 style="text-align:center;">All Bookings</h2>
+
+    <table border="1" width="80%" align="center">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Service</th>
+        </tr>
+
+        <tbody id="data"></tbody>
+    </table>
+
+    <script>
+        function showBookings() {
+            let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+            let table = document.getElementById("data");
+
+            table.innerHTML = "";
+
+            bookings.forEach(b => {
+                table.innerHTML += `
+            <tr>
+                <td>${b.name}</td>
+                <td>${b.email}</td>
+                <td>${b.phone}</td>
+                <td>${b.service}</td>
+            </tr>
+        `;
+            });
+        }
+
+        showBookings();
+    </script>
+
+</body>
+
+</html>
